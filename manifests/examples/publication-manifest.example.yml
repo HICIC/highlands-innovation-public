@@ -1,0 +1,29 @@
+publication_id: HICIC-PUB-EXAMPLE
+title: Example Public Governance Publication
+category: policies
+publication_status: published
+publication_version: 1.0.0
+publication_date: 2026-05-25
+canonical_source:
+  repository: HICIC/highlands-innovation-cic
+  path: policies/example.md
+  commit: "<approved-source-commit>"
+  document_id: HICIC-POL-EXAMPLE
+  document_version: 1.0.0
+approval:
+  approved_by: "<approval-body-or-role>"
+  approved_on: 2026-05-25
+  approval_reference: "<publication-safe-approval-reference>"
+  publication_approval_reference: "<publication-safe-publication-approval-reference>"
+outputs:
+  - format: markdown
+    path: policies/example.md
+    generated_from_commit: "<approved-source-commit>"
+    generated_on: 2026-05-25
+  - format: pdf
+    path: publications/downloads/example.pdf
+    generated_from_commit: "<approved-source-commit>"
+    generated_on: 2026-05-25
+supersession:
+  supersedes: null
+  superseded_by: null

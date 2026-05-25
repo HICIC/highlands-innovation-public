@@ -1,0 +1,14 @@
+manifest:
+  id: HICIC-PUBLIC-PUBLICATIONS
+  title: Public Publication Manifest
+  version: 0.1.0
+  status: scaffold
+  created: 2026-05-25
+  repository: HICIC/highlands-innovation-public
+  source_of_truth: false
+  canonical_governance_source: HICIC/highlands-innovation-cic
+  notes: >
+    This manifest is ready to record approved public publications. It contains
+    no published governance documents at initial setup.
+
+publications: []
