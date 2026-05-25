@@ -1,0 +1,38 @@
+name: Publication Boundary Check
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  boundary-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Reject operational repository paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          blocked_paths='^(incoming/|internal/|governance/state/|governance/registers/|config/|scripts/)'
+          if git ls-files | grep -E "$blocked_paths"; then
+            echo "Operational governance paths are not allowed in the public repository."
+            exit 1
+          fi
+
+      - name: Reject obvious unresolved operational markers
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git grep -nE 'approved_for_publication:[[:space:]]*false|publication_status:[[:space:]]*not-for-publication|review_status:[[:space:]]*under-review' -- . ':!manifests/candidate-publication-index.md' ':!manifests/publication-readiness-report.md'; then
+            echo "Unresolved operational publication markers must not be published as content."
+            exit 1
+          fi
+
+      - name: Confirm manifest remains explicit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f manifests/publications.yml
+          grep -q 'source_of_truth: false' manifests/publications.yml
