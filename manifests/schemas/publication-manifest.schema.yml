@@ -1,0 +1,57 @@
+schema:
+  name: public-publication-manifest
+  version: 0.1.0
+  status: scaffold
+  purpose: Public-safe metadata for approved governance publications.
+
+required_publication_fields:
+  - publication_id
+  - title
+  - category
+  - publication_status
+  - publication_version
+  - publication_date
+  - canonical_source
+  - approval
+  - outputs
+
+allowed_publication_statuses:
+  - published
+  - withdrawn
+  - superseded
+
+canonical_source:
+  required_fields:
+    - repository
+    - path
+    - commit
+    - document_id
+    - document_version
+  repository_rule: Must reference the private operational repository or another approved canonical source.
+
+approval:
+  required_fields:
+    - approved_by
+    - approved_on
+    - approval_reference
+    - publication_approval_reference
+  boundary_rule: Approval references must be publication-safe and must not expose restricted operational evidence.
+
+outputs:
+  allowed_formats:
+    - markdown
+    - html
+    - pdf
+    - docx
+  required_fields:
+    - format
+    - path
+    - generated_from_commit
+    - generated_on
+
+fail_closed_rules:
+  - Missing approval blocks publication.
+  - Internal, restricted, confidential, board-only, personal-data, safeguarding-sensitive, or financial-sensitive classification blocks publication.
+  - Candidate, draft, review, internal, archived, withdrawn, and not-for-publication states block new publication.
+  - Rendering success does not imply publication approval.
+  - Public repository location does not imply authority.
